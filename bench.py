@@ -121,39 +121,41 @@ def fastest_of(key, results):
 
 
 def render_html(data):
+    # 只顯示成功模型；失敗直接省略（畫面與內嵌資料都不含失敗清單）
+    display = {"title": data.get("title", "團隊儀表板 v2")}
     cards = ""
-    for e in data["fastest_engines"]:
-        g = next(v for v in GROUPS.values() if v["provider"] == e["provider"])
-        cards += (f'<div class="card" style="--c:{g["color"]}"><div class="badge">{e["icon"]}</div>'
-                  f'<div class="rank">ENGINE #{e["rank"]}</div><h3>{html.escape(e["model"])}</h3>'
-                  f'<p>{e["provider"]} 組</p><div class="big">{e["tok_per_sec"]:.1f} tok/s</div>'
-                  f'<p>{e["seconds"]:.2f} 秒</p></div>')
     sections = ""
     for key, g in GROUPS.items():
         grp = data[key]
-        ok = sum(1 for r in grp["results"] if r["status"] == "ok")
+        ok_rows = [r for r in grp["results"] if r["status"] == "ok"]
+        display[key] = {"provider": grp["provider"], "tested_at": grp["tested_at"],
+                        "results": ok_rows}
+        f = fastest_of(key, grp["results"])
+        if f:
+            tps = f.get("tok_per_sec", f.get("tok_per_sec_est", 0))
+            cards += (f'<div class="card" style="--c:{g["color"]}"><div class="badge">{g["icon"]}</div>'
+                      f'<div class="rank">{g["name"]} ENGINE</div>'
+                      f'<h3>{html.escape(f["model"])}</h3>'
+                      f'<div class="big">{tps:.1f} tok/s</div>'
+                      f'<p>{f["seconds"]:.2f} 秒</p></div>')
         rows = ""
-        for r in grp["results"]:
-            if r["status"] == "ok":
-                tok = r.get("completion_tokens", f'~{r.get("output_chars",0)//4} 估')
-                tps = r.get("tok_per_sec", r.get("tok_per_sec_est", 0))
-                rows += (f"<tr><td>{html.escape(r['model'])}</td><td>{r['seconds']:.2f}s</td>"
-                         f"<td>{tok}</td><td class='sp'>{tps:.1f}</td></tr>")
-            else:
-                rows += (f"<tr class='err'><td>{html.escape(r['model'])}</td>"
-                         f"<td colspan='3'>失敗：{html.escape(str(r.get('error',''))[:200])}</td></tr>")
+        for i, r in enumerate(ok_rows, 1):
+            tok = r.get("completion_tokens", f'~{r.get("output_chars",0)//4} 估')
+            tps = r.get("tok_per_sec", r.get("tok_per_sec_est", 0))
+            rows += (f"<tr><td>{i}</td><td class='model'>{html.escape(r['model'])}</td>"
+                     f"<td>{r['seconds']:.2f}s</td><td>{tok}</td>"
+                     f"<td class='sp'>{tps:.1f}</td></tr>")
+        tested = grp["tested_at"][:16].replace("T", " ")
         sections += (f'<section style="--c:{g["color"]}"><div class="badge">{g["icon"]}</div>'
-                     f'<h2>{g["name"]}</h2><p class="note">{len(grp["results"])} 個模型，'
-                     f'{ok} 成功、{len(grp["results"])-ok} 失敗；測於 {grp["tested_at"]}</p>'
-                     f"<table><tr><th>模型</th><th>時間</th><th>Tokens</th><th>tok/s</th></tr>"
-                     f"{rows}</table></section>\n")
+                     f'<h2>{g["name"]}</h2><p class="note">{len(ok_rows)} 個成功模型；測於 {tested}</p>'
+                     f'<div class="tblwrap"><table><tr><th>#</th><th>模型</th><th>時間</th>'
+                     f"<th>Tokens</th><th>tok/s</th></tr>{rows}</table></div></section>\n")
     return f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>團隊儀表板 v2</title>
-<style>*{{box-sizing:border-box}}body{{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#263238,#0b0f14);color:#eceff1;padding:24px}}h1{{text-align:center;font-size:34px;text-shadow:0 4px 18px #000}}.sub{{text-align:center;color:#b0bec5;max-width:900px;margin:auto}}.cards{{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:28px 0}}.card{{width:300px;background:linear-gradient(145deg,#1c262e,#10161c);border:2px solid var(--c);border-radius:20px;padding:22px;text-align:center;box-shadow:0 18px 35px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15);transform:perspective(700px) rotateX(3deg)}}.badge{{width:92px;height:92px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;background:radial-gradient(circle at 35% 30%,#fff8,var(--c) 55%,#000a);box-shadow:0 14px 24px rgba(0,0,0,.65),inset 0 -8px 14px rgba(0,0,0,.45);animation:float 2.4s ease-in-out infinite alternate}}@keyframes float{{from{{transform:translateY(0) rotate(-3deg)}}to{{transform:translateY(-10px) rotate(3deg)}}}}.rank{{color:var(--c);font-weight:800;letter-spacing:2px;margin-top:12px}}.big{{font-size:34px;font-weight:900}}section{{max-width:980px;margin:26px auto;background:#121a21;border:1px solid var(--c);border-radius:20px;padding:24px;box-shadow:0 16px 32px rgba(0,0,0,.55)}}h2{{text-align:center}}.note{{color:#b0bec5;text-align:center}}table{{width:100%;border-collapse:collapse}}th,td{{padding:9px;border-bottom:1px solid #263238;text-align:left}}th{{color:var(--c)}}.sp{{font-weight:800}}.err{{color:#ef9a9a}}</style></head><body>
-<h1>團隊儀表板 v2</h1><p class="sub">三路測速：AMD 🦸 紅色超人組、NVIDIA 👹 綠色怪獸組、Kilo 🦍 紫色金剛組。同題 Fibonacci、max_tokens 256、temperature 0.2。Kilo 時間含約 10s overhead，tok/s 為估算（輸出字元/4 ÷ 扣除 overhead 後秒數）。</p>
+<style>*{{box-sizing:border-box}}html,body{{overflow-x:hidden}}body{{margin:0;font-family:system-ui,sans-serif;background:radial-gradient(1000px 600px at 50% -10%,#263238,#0b0f14);color:#eceff1;padding:16px;font-size:15px}}h1{{text-align:center;font-size:clamp(24px,6vw,34px);text-shadow:0 4px 18px #000;margin:8px 0}}.sub{{text-align:center;color:#b0bec5;max-width:900px;margin:auto;font-size:14px;line-height:1.6}}.cards{{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:24px auto;max-width:980px}}.card{{flex:1 1 240px;max-width:320px;min-width:0;background:linear-gradient(145deg,#1c262e,#10161c);border:2px solid var(--c);border-radius:20px;padding:20px 14px;text-align:center;box-shadow:0 18px 35px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15)}}.card h3{{font-size:16px;word-break:break-all;margin:8px 0}}.badge{{width:84px;height:84px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:48px;background:radial-gradient(circle at 35% 30%,#fff8,var(--c) 55%,#000a);box-shadow:0 14px 24px rgba(0,0,0,.65),inset 0 -8px 14px rgba(0,0,0,.45);animation:float 2.4s ease-in-out infinite alternate}}@keyframes float{{from{{transform:translateY(0) rotate(-3deg)}}to{{transform:translateY(-8px) rotate(3deg)}}}}.rank{{color:var(--c);font-weight:800;letter-spacing:1px;margin-top:12px;font-size:14px}}.big{{font-size:clamp(24px,6vw,34px);font-weight:900}}section{{max-width:980px;margin:22px auto;background:#121a21;border:1px solid var(--c);border-radius:20px;padding:20px 14px;box-shadow:0 16px 32px rgba(0,0,0,.55)}}h2{{text-align:center;font-size:20px;margin:10px 0 4px}}.note{{color:#b0bec5;text-align:center;font-size:13px;margin:4px 0 12px}}.tblwrap{{overflow-x:auto;-webkit-overflow-scrolling:touch}}table{{width:100%;border-collapse:collapse;font-size:14px}}th,td{{padding:8px 6px;border-bottom:1px solid #263238;text-align:left;white-space:nowrap}}td.model{{white-space:normal;word-break:break-all;min-width:130px}}th{{color:var(--c)}}.sp{{font-weight:800}}</style></head><body>
+<h1>團隊儀表板 v2</h1><p class="sub">三路測速：AMD 🦸 紅色超人組、NVIDIA 👹 綠色怪獸組、Kilo 🦍 紫色金剛組。同題 Fibonacci、max_tokens 256、temperature 0.2。只顯示成功模型。Kilo 時間含約 10s overhead，tok/s 為估算。</p>
 <div class="cards">{cards}</div>
-{sections}<script>const BENCHMARK={json.dumps(data, ensure_ascii=False)};</script></body></html>
+{sections}<script>const BENCHMARK={json.dumps(display, ensure_ascii=False)};</script></body></html>
 """
-
 
 def main():
     ap = argparse.ArgumentParser()
