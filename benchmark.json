@@ -3,28 +3,28 @@
   "method": "同題「用 Python 寫 iterative Fibonacci 函數，只給 code，不要解釋」，max_tokens 256，temperature 0.2，tok/s = completion_tokens / 總秒數。失敗不重試。Kilo 無 token 數，tok/s 為估算（見 kilo.method）。",
   "amd": {
     "provider": "AMD",
-    "tested_at": "2026-12-16T23:30:43.765051+08:00",
-    "method": "同題「用 Python 寫 iterative Fibonacci 函數，只給 code，不要解釋」，max_tokens=256，temperature=0.2，逐個模型單次呼叫 /chat/completions，timeout 60 秒，失敗不重試；tok/s = usage.completion_tokens / 總時間秒",
+    "tested_at": "2026-12-16T23:37:49.560957+08:00",
+    "method": "同題 Fibonacci，max_tokens=256，temperature=0.2，逐個模型單次呼叫 /chat/completions，timeout 60 秒，失敗不重試；tok/s = usage.completion_tokens / 總時間秒",
     "results": [
       {
-        "model": "MiniCPM5-2B",
-        "seconds": 4.005,
-        "completion_tokens": 256,
-        "tok_per_sec": 63.92,
-        "status": "ok"
-      },
-      {
         "model": "Qwen3.8-Flash-Next",
-        "seconds": 3.864,
-        "completion_tokens": 223,
-        "tok_per_sec": 57.71,
+        "seconds": 2.969,
+        "completion_tokens": 162,
+        "tok_per_sec": 54.56,
         "status": "ok"
       },
       {
         "model": "GLM-5.3-Flash",
-        "seconds": 5.556,
-        "completion_tokens": 234,
-        "tok_per_sec": 42.11,
+        "seconds": 4.851,
+        "completion_tokens": 256,
+        "tok_per_sec": 52.77,
+        "status": "ok"
+      },
+      {
+        "model": "MiniCPM5-2B",
+        "seconds": 4.886,
+        "completion_tokens": 256,
+        "tok_per_sec": 52.4,
         "status": "ok"
       },
       {
@@ -118,28 +118,14 @@
   },
   "nvidia": {
     "provider": "NVIDIA",
-    "tested_at": "2026-12-16T23:32:55.782759+08:00",
-    "method": "同題「用 Python 寫 iterative Fibonacci 函數，只給 code，不要解釋」，max_tokens=256，temperature=0.2，逐一 sequential POST /v1/chat/completions，timeout 60s，無重試；tok/s = usage.completion_tokens / 總時間秒",
+    "tested_at": "2026-12-16T23:37:49.560957+08:00",
+    "method": "同題 Fibonacci，max_tokens=256，temperature=0.2，逐個模型單次呼叫 /chat/completions，timeout 60 秒，失敗不重試；tok/s = usage.completion_tokens / 總時間秒",
     "results": [
       {
         "model": "thinkingmachines/inkling-2-mini",
-        "seconds": 2.142,
+        "seconds": 1.821,
         "completion_tokens": 256,
-        "tok_per_sec": 119.51,
-        "status": "ok"
-      },
-      {
-        "model": "qwen/qwen4-35b-a3b",
-        "seconds": 1.997,
-        "completion_tokens": 217,
-        "tok_per_sec": 108.66,
-        "status": "ok"
-      },
-      {
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "seconds": 3.382,
-        "completion_tokens": 256,
-        "tok_per_sec": 75.69,
+        "tok_per_sec": 140.58,
         "status": "ok"
       },
       {
@@ -147,6 +133,13 @@
         "seconds": 4.168,
         "completion_tokens": 256,
         "tok_per_sec": 61.42,
+        "status": "ok"
+      },
+      {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "seconds": 4.31,
+        "completion_tokens": 256,
+        "tok_per_sec": 59.39,
         "status": "ok"
       },
       {
@@ -161,6 +154,13 @@
         "seconds": 2.843,
         "completion_tokens": 84,
         "tok_per_sec": 29.55,
+        "status": "ok"
+      },
+      {
+        "model": "qwen/qwen4-35b-a3b",
+        "seconds": 9.341,
+        "completion_tokens": 238,
+        "tok_per_sec": 25.48,
         "status": "ok"
       },
       {
@@ -334,28 +334,21 @@
   },
   "kilo": {
     "provider": "Kilo CLI",
-    "tested_at": "2026-12-16T23:26:00+08:00",
+    "tested_at": "2026-12-16T23:37:49.560957+08:00",
     "method": "同題 Fibonacci，kilo run 逐個測，timeout 90s。時間含約 10s 啟動 overhead，無 token 數；tok/s 為估算：輸出字元/4≈tokens，再除以(總時間-10s overhead)。",
     "results": [
       {
-        "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
-        "seconds": 14.4,
-        "output_chars": 232,
-        "tok_per_sec_est": 13.2,
-        "status": "ok"
-      },
-      {
         "model": "kilo/kilo-auto/free",
-        "seconds": 17.1,
-        "output_chars": 213,
-        "tok_per_sec_est": 7.5,
+        "seconds": 13.686,
+        "output_chars": 178,
+        "tok_per_sec_est": 12.07,
         "status": "ok"
       },
       {
         "model": "kilo/nvidia/nemotron-3.5-lightning:free",
-        "seconds": 17.3,
-        "output_chars": 162,
-        "tok_per_sec_est": 5.5,
+        "seconds": 14.47,
+        "output_chars": 146,
+        "tok_per_sec_est": 8.17,
         "status": "ok"
       },
       {
@@ -377,6 +370,13 @@
         "seconds": 19.2,
         "output_chars": 313,
         "tok_per_sec_est": 8.5,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
+        "seconds": 19.318,
+        "output_chars": 190,
+        "tok_per_sec_est": 5.1,
         "status": "ok"
       },
       {
@@ -426,24 +426,24 @@
       "provider": "NVIDIA",
       "icon": "👹",
       "model": "thinkingmachines/inkling-2-mini",
-      "seconds": 2.142,
-      "tok_per_sec": 119.51
+      "seconds": 1.821,
+      "tok_per_sec": 140.58
     },
     {
       "rank": 2,
       "provider": "NVIDIA",
       "icon": "👹",
-      "model": "qwen/qwen4-35b-a3b",
-      "seconds": 1.997,
-      "tok_per_sec": 108.66
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "seconds": 4.168,
+      "tok_per_sec": 61.42
     },
     {
       "rank": 3,
       "provider": "NVIDIA",
       "icon": "👹",
       "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-      "seconds": 3.382,
-      "tok_per_sec": 75.69
+      "seconds": 4.31,
+      "tok_per_sec": 59.39
     }
   ]
 }

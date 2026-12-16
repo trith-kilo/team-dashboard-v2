@@ -20,3 +20,18 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 三個都在 NVIDIA 組。AMD 最快是 MiniCPM5-2B 63.9 tok/s，其次 Qwen3.8-Flash-Next 57.7；Kilo 最快 super-vl:free 14.4s（含 overhead）。
 注意 tok/s 受輸出長度與當下負載影響，排名會浮動，建議定期重測。
+
+## 自動重測 bench.py
+```bash
+python3 bench.py           # 全量：AMD 全部、NVIDIA 全部、Kilo free 全部（約數分鐘）
+python3 bench.py --quick   # 每組只測目前前三名，合併更新，其他資料保留
+```
+跑完自動更新 `benchmark.json`、`amd-results.json`、`nvidia-results.json`，並把新資料內嵌回 `index.html`（直接開檔案可看）。只用免費模型，API timeout 60s、Kilo timeout 90s，失敗不重試。
+
+## history.jsonl
+每次跑完 append 一行：時間、是否 quick、三組各自最快模型與 tok/s/秒數、成功數。
+```bash
+cat history.jsonl
+tail -1 history.jsonl
+```
+跟上一次比，每組最快模型變了，bench.py 會印 `RANKING CHANGED: <組> <舊> -> <新>`，沒變印 `RANKING UNCHANGED`。每日排程跑全量即可追蹤排名變化。
