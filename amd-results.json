@@ -1,0 +1,115 @@
+{
+  "provider": "AMD",
+  "tested_at": "2026-12-16T23:30:43.765051+08:00",
+  "method": "同題「用 Python 寫 iterative Fibonacci 函數，只給 code，不要解釋」，max_tokens=256，temperature=0.2，逐個模型單次呼叫 /chat/completions，timeout 60 秒，失敗不重試；tok/s = usage.completion_tokens / 總時間秒",
+  "results": [
+    {
+      "model": "MiniCPM5-2B",
+      "seconds": 4.005,
+      "completion_tokens": 256,
+      "tok_per_sec": 63.92,
+      "status": "ok"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "seconds": 3.864,
+      "completion_tokens": 223,
+      "tok_per_sec": 57.71,
+      "status": "ok"
+    },
+    {
+      "model": "GLM-5.3-Flash",
+      "seconds": 5.556,
+      "completion_tokens": 234,
+      "tok_per_sec": 42.11,
+      "status": "ok"
+    },
+    {
+      "model": "Qwen4-35B-A3B",
+      "seconds": 2.426,
+      "completion_tokens": 89,
+      "tok_per_sec": 36.69,
+      "status": "ok"
+    },
+    {
+      "model": "Hy4-flash",
+      "seconds": 7.903,
+      "completion_tokens": 256,
+      "tok_per_sec": 32.39,
+      "status": "ok"
+    },
+    {
+      "model": "MiniCPM-V-4.7-35B-A3B",
+      "seconds": 2.705,
+      "completion_tokens": 76,
+      "tok_per_sec": 28.09,
+      "status": "ok"
+    },
+    {
+      "model": "MiniCPM-V-4.7-1B",
+      "seconds": 1.819,
+      "completion_tokens": 50,
+      "tok_per_sec": 27.49,
+      "status": "ok"
+    },
+    {
+      "model": "Qwen3.8-27B",
+      "seconds": 10.657,
+      "completion_tokens": 256,
+      "tok_per_sec": 24.02,
+      "status": "ok"
+    },
+    {
+      "model": "DeepSeek-V4-Flash",
+      "seconds": 2.606,
+      "completion_tokens": 61,
+      "tok_per_sec": 23.41,
+      "status": "ok"
+    },
+    {
+      "model": "MiMo-V2.6-Flash",
+      "seconds": 4.356,
+      "completion_tokens": 57,
+      "tok_per_sec": 13.08,
+      "status": "ok"
+    },
+    {
+      "model": "DeepSeek-V4.1-Flash",
+      "seconds": 6.686,
+      "completion_tokens": 59,
+      "tok_per_sec": 8.82,
+      "status": "ok"
+    },
+    {
+      "model": "Gemma-4-31B-IT",
+      "seconds": 35.452,
+      "completion_tokens": 47,
+      "tok_per_sec": 1.33,
+      "status": "ok"
+    },
+    {
+      "model": "Clef",
+      "status": "error",
+      "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model Clef is not a chat model; call /v1/systemone instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+      "seconds": 1.39
+    },
+    {
+      "model": "d3",
+      "status": "error",
+      "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model d3 is not a chat model; call /v1/systemone instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+      "seconds": 1.383
+    },
+    {
+      "model": "d3-flash",
+      "status": "error",
+      "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model d3-flash is not a chat model; call /v1/systemone instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+      "seconds": 1.199
+    },
+    {
+      "model": "Qwen3-Embedding-8B",
+      "status": "error",
+      "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model Qwen3-Embedding-8B is not a chat model; call /v1/embeddings instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+      "seconds": 1.23
+    }
+  ]
+}

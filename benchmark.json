@@ -1,0 +1,449 @@
+{
+  "title": "團隊儀表板 v2 — 三路模型測速",
+  "method": "同題「用 Python 寫 iterative Fibonacci 函數，只給 code，不要解釋」，max_tokens 256，temperature 0.2，tok/s = completion_tokens / 總秒數。失敗不重試。Kilo 無 token 數，tok/s 為估算（見 kilo.method）。",
+  "amd": {
+    "provider": "AMD",
+    "tested_at": "2026-12-16T23:30:43.765051+08:00",
+    "method": "同題「用 Python 寫 iterative Fibonacci 函數，只給 code，不要解釋」，max_tokens=256，temperature=0.2，逐個模型單次呼叫 /chat/completions，timeout 60 秒，失敗不重試；tok/s = usage.completion_tokens / 總時間秒",
+    "results": [
+      {
+        "model": "MiniCPM5-2B",
+        "seconds": 4.005,
+        "completion_tokens": 256,
+        "tok_per_sec": 63.92,
+        "status": "ok"
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "seconds": 3.864,
+        "completion_tokens": 223,
+        "tok_per_sec": 57.71,
+        "status": "ok"
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "seconds": 5.556,
+        "completion_tokens": 234,
+        "tok_per_sec": 42.11,
+        "status": "ok"
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "seconds": 2.426,
+        "completion_tokens": 89,
+        "tok_per_sec": 36.69,
+        "status": "ok"
+      },
+      {
+        "model": "Hy4-flash",
+        "seconds": 7.903,
+        "completion_tokens": 256,
+        "tok_per_sec": 32.39,
+        "status": "ok"
+      },
+      {
+        "model": "MiniCPM-V-4.7-35B-A3B",
+        "seconds": 2.705,
+        "completion_tokens": 76,
+        "tok_per_sec": 28.09,
+        "status": "ok"
+      },
+      {
+        "model": "MiniCPM-V-4.7-1B",
+        "seconds": 1.819,
+        "completion_tokens": 50,
+        "tok_per_sec": 27.49,
+        "status": "ok"
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "seconds": 10.657,
+        "completion_tokens": 256,
+        "tok_per_sec": 24.02,
+        "status": "ok"
+      },
+      {
+        "model": "DeepSeek-V4-Flash",
+        "seconds": 2.606,
+        "completion_tokens": 61,
+        "tok_per_sec": 23.41,
+        "status": "ok"
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "seconds": 4.356,
+        "completion_tokens": 57,
+        "tok_per_sec": 13.08,
+        "status": "ok"
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "seconds": 6.686,
+        "completion_tokens": 59,
+        "tok_per_sec": 8.82,
+        "status": "ok"
+      },
+      {
+        "model": "Gemma-4-31B-IT",
+        "seconds": 35.452,
+        "completion_tokens": 47,
+        "tok_per_sec": 1.33,
+        "status": "ok"
+      },
+      {
+        "model": "Clef",
+        "status": "error",
+        "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model Clef is not a chat model; call /v1/systemone instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+        "seconds": 1.39
+      },
+      {
+        "model": "d3",
+        "status": "error",
+        "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model d3 is not a chat model; call /v1/systemone instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+        "seconds": 1.383
+      },
+      {
+        "model": "d3-flash",
+        "status": "error",
+        "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model d3-flash is not a chat model; call /v1/systemone instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+        "seconds": 1.199
+      },
+      {
+        "model": "Qwen3-Embedding-8B",
+        "status": "error",
+        "error": "HTTP 400: HTTP Error 400: Bad Request | {\"error\":{\"message\":\"Model Qwen3-Embedding-8B is not a chat model; call /v1/embeddings instead of /v1/chat/completions\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+        "seconds": 1.23
+      }
+    ]
+  },
+  "nvidia": {
+    "provider": "NVIDIA",
+    "tested_at": "2026-12-16T23:32:55.782759+08:00",
+    "method": "同題「用 Python 寫 iterative Fibonacci 函數，只給 code，不要解釋」，max_tokens=256，temperature=0.2，逐一 sequential POST /v1/chat/completions，timeout 60s，無重試；tok/s = usage.completion_tokens / 總時間秒",
+    "results": [
+      {
+        "model": "thinkingmachines/inkling-2-mini",
+        "seconds": 2.142,
+        "completion_tokens": 256,
+        "tok_per_sec": 119.51,
+        "status": "ok"
+      },
+      {
+        "model": "qwen/qwen4-35b-a3b",
+        "seconds": 1.997,
+        "completion_tokens": 217,
+        "tok_per_sec": 108.66,
+        "status": "ok"
+      },
+      {
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "seconds": 3.382,
+        "completion_tokens": 256,
+        "tok_per_sec": 75.69,
+        "status": "ok"
+      },
+      {
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+        "seconds": 4.168,
+        "completion_tokens": 256,
+        "tok_per_sec": 61.42,
+        "status": "ok"
+      },
+      {
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "seconds": 4.655,
+        "completion_tokens": 256,
+        "tok_per_sec": 54.99,
+        "status": "ok"
+      },
+      {
+        "model": "poolside/laguna-xs-2.1",
+        "seconds": 2.843,
+        "completion_tokens": 84,
+        "tok_per_sec": 29.55,
+        "status": "ok"
+      },
+      {
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "seconds": 5.425,
+        "completion_tokens": 77,
+        "tok_per_sec": 14.19,
+        "status": "ok"
+      },
+      {
+        "model": "minimaxai/minimax-m3.1-flash",
+        "seconds": 22.638,
+        "completion_tokens": 202,
+        "tok_per_sec": 8.92,
+        "status": "ok"
+      },
+      {
+        "model": "thinkingmachines/inkling-2-small",
+        "seconds": 34.633,
+        "completion_tokens": 256,
+        "tok_per_sec": 7.39,
+        "status": "ok"
+      },
+      {
+        "model": "stepfun-ai/step-5-preview",
+        "seconds": 33.003,
+        "completion_tokens": 222,
+        "tok_per_sec": 6.73,
+        "status": "ok"
+      },
+      {
+        "model": "nvidia/riva-translate-4b-instruct-v2",
+        "seconds": 20.956,
+        "completion_tokens": 18,
+        "tok_per_sec": 0.86,
+        "status": "ok"
+      },
+      {
+        "model": "bigcode/starcoder2-15b",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.623
+      },
+      {
+        "model": "fastino/gliner2-pii",
+        "status": "error",
+        "error": "HTTP 422 Unprocessable Entity: {\"error\":{\"message\":\"invalid extraction request; check model, messages, labels and parameters\"}}",
+        "seconds": 0.637
+      },
+      {
+        "model": "google/gemma-3-12b-it",
+        "status": "error",
+        "error": "HTTP 404 Not Found: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '[id]': Not found for account '[redacted]'\"}",
+        "seconds": 0.513
+      },
+      {
+        "model": "google/gemma-3-4b-it",
+        "status": "error",
+        "error": "HTTP 404 Not Found: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '[id]': Not found for account '[redacted]'\"}",
+        "seconds": 0.505
+      },
+      {
+        "model": "moonshotai/kimi-k3.1-pro",
+        "status": "error",
+        "error": "HTTP 503 Service Unavailable: {\"message\":\"router policy class \\\"default\\\" queue max_wait_ms limit reached (current=15001, limit=15000)\",\"type\":\"Overloaded\",\"code\":503,\"details\":{\"policy_class\":\"default\",\"limit_kind\":\"max_wait_ms\",\"current\":15001,\"limit\":15000}}",
+        "seconds": 15.865
+      },
+      {
+        "model": "nvidia/ai-synthetic-video-detector",
+        "status": "error",
+        "error": "HTTP 400 Bad Request: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '[id]': DEGRADED function cannot be invoked\"}",
+        "seconds": 0.597
+      },
+      {
+        "model": "nvidia/cosmos-reason2-8b",
+        "status": "error",
+        "error": "HTTP 404 Not Found: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function '[id]': Not found for account '[redacted]'\"}",
+        "seconds": 0.479
+      },
+      {
+        "model": "nvidia/embed-qa-4",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.578
+      },
+      {
+        "model": "nvidia/ising-calibration-1.5-31b",
+        "status": "error",
+        "error": "HTTP 404 Not Found: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '[id]' version 'null': Specified function in account '[redacted]' is not found\"}",
+        "seconds": 0.577
+      },
+      {
+        "model": "nvidia/llama-3.1-nemoguard-8b-topic-control",
+        "status": "error",
+        "error": "HTTP 404 Not Found: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '[id]' version 'null': Specified function in account '[redacted]' is not found\"}",
+        "seconds": 0.416
+      },
+      {
+        "model": "nvidia/llama-3.1-nemotron-safety-guard-8b-v3",
+        "status": "error",
+        "error": "HTTP 404 Not Found: {\"status\":404,\"title\":\"Not Found\",\"detail\":\"Function id '[id]' version 'null': Specified function in account '[redacted]' is not found\"}",
+        "seconds": 0.483
+      },
+      {
+        "model": "nvidia/llama-3.2-nemoretriever-1b-vlm-embed-v1",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.51
+      },
+      {
+        "model": "nvidia/llama-3.2-nv-embedqa-1b-v1",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.414
+      },
+      {
+        "model": "nvidia/nemotron-3.5-bolt-e4b",
+        "status": "error",
+        "error": "HTTP 400 Bad Request: {\"status\":400,\"title\":\"Bad Request\",\"detail\":\"Function id '[id]': DEGRADED function cannot be invoked\"}",
+        "seconds": 0.525
+      },
+      {
+        "model": "nvidia/nemotron-3.5-decision-8b",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.586
+      },
+      {
+        "model": "nvidia/nemotron-3.5-embed-1b",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.499
+      },
+      {
+        "model": "nvidia/nemotron-3.5-embed-8b",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.441
+      },
+      {
+        "model": "nvidia/nv-embedqa-mistral-7b-v2",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.448
+      },
+      {
+        "model": "nvidia/nvclip",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.426
+      },
+      {
+        "model": "perplexity-ai/pplx-decider-v1.3",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.439
+      },
+      {
+        "model": "snowflake/arctic-embed-l",
+        "status": "error",
+        "error": "HTTP 404 Not Found: 404 page not found",
+        "seconds": 0.479
+      },
+      {
+        "model": "z-ai/glm-5.3-flash",
+        "status": "error",
+        "error": "timeout after 60.422s: TimeoutError: The read operation timed out",
+        "seconds": 60.422
+      }
+    ]
+  },
+  "kilo": {
+    "provider": "Kilo CLI",
+    "tested_at": "2026-12-16T23:26:00+08:00",
+    "method": "同題 Fibonacci，kilo run 逐個測，timeout 90s。時間含約 10s 啟動 overhead，無 token 數；tok/s 為估算：輸出字元/4≈tokens，再除以(總時間-10s overhead)。",
+    "results": [
+      {
+        "model": "kilo/nvidia/nemotron-3.5-super-vl:free",
+        "seconds": 14.4,
+        "output_chars": 232,
+        "tok_per_sec_est": 13.2,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/kilo-auto/free",
+        "seconds": 17.1,
+        "output_chars": 213,
+        "tok_per_sec_est": 7.5,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/nvidia/nemotron-3.5-lightning:free",
+        "seconds": 17.3,
+        "output_chars": 162,
+        "tok_per_sec_est": 5.5,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/openrouter/free",
+        "seconds": 17.8,
+        "output_chars": 118,
+        "tok_per_sec_est": 3.8,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/upstage/solar-mini-4-5-free",
+        "seconds": 19.1,
+        "output_chars": 155,
+        "tok_per_sec_est": 4.3,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/nvidia/nemotron-3-ultra-550b-a55b:free",
+        "seconds": 19.2,
+        "output_chars": 313,
+        "tok_per_sec_est": 8.5,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/z-ai/glm-5.3:free",
+        "seconds": 34.5,
+        "output_chars": 145,
+        "tok_per_sec_est": 1.5,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+        "seconds": 44.2,
+        "output_chars": 127,
+        "tok_per_sec_est": 0.9,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/recursive/flint-v1.1:free",
+        "seconds": 45.2,
+        "output_chars": 212,
+        "tok_per_sec_est": 1.5,
+        "status": "ok"
+      },
+      {
+        "model": "kilo/~z-ai/glm-latest:free",
+        "status": "error",
+        "error": "需登入 Kilo Gateway",
+        "seconds": 12.1
+      },
+      {
+        "model": "kilo/scaledown/toolcall-fast:free",
+        "status": "error",
+        "error": "90s timeout",
+        "seconds": 90
+      },
+      {
+        "model": "kilo/scaledown/toolcall:free",
+        "status": "error",
+        "error": "90s timeout",
+        "seconds": 90
+      }
+    ]
+  },
+  "fastest_engines": [
+    {
+      "rank": 1,
+      "provider": "NVIDIA",
+      "icon": "👹",
+      "model": "thinkingmachines/inkling-2-mini",
+      "seconds": 2.142,
+      "tok_per_sec": 119.51
+    },
+    {
+      "rank": 2,
+      "provider": "NVIDIA",
+      "icon": "👹",
+      "model": "qwen/qwen4-35b-a3b",
+      "seconds": 1.997,
+      "tok_per_sec": 108.66
+    },
+    {
+      "rank": 3,
+      "provider": "NVIDIA",
+      "icon": "👹",
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "seconds": 3.382,
+      "tok_per_sec": 75.69
+    }
+  ]
+}
